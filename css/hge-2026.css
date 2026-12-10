@@ -101,6 +101,9 @@ html[lang="ko"] body { word-break:keep-all; overflow-wrap:break-word; }
 .vod-card:hover { transform:translateY(-4px); border-color:var(--bdr2); box-shadow:var(--sh-h); }
 .v-ov { display:none; }
 .v-pbtn { background:rgba(13,27,42,.72); }
+/* 링크가 없는 콜라보 게임 카드: 재생 표시를 없애고 눌러도 반응하지 않게 */
+.vod-card[href="#"] { cursor:default; }
+.vod-card[href="#"] .v-play { display:none; }
 .v-tag {
   font-family:var(--sans); font-size:.72rem; font-weight:600; letter-spacing:0;
   background:rgba(13,27,42,.62); color:#fff; border:0; backdrop-filter:blur(6px);
