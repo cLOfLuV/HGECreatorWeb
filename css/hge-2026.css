@@ -67,7 +67,9 @@ html[lang="ko"] body { word-break:keep-all; overflow-wrap:break-word; }
 .hero-actions .btn-out:hover { background:rgba(255,255,255,.18); border-color:#fff; }
 .hero-dot { background:rgba(255,255,255,.35); }
 .hero-dot.on { background:#fff; }
-.hero-scr { font-family:var(--sans); letter-spacing:.2em; font-size:.66rem; }
+.hero-scr { display:none; }
+.hero-dots { bottom:2rem; }
+.hero-content { padding-bottom:2.4rem; }
 
 /* ── 섹션 제목 ── */
 .sec { padding-top:5.5rem; padding-bottom:5.5rem; }
