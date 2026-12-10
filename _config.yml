@@ -15,6 +15,8 @@ collections:
   interviews:
     output: true
     permalink: /universe/:name/
+  resources:          # 자료실 (관리자 화면 '자료실'에서 등록) — 목록 데이터만 쓰고 개별 페이지는 만들지 않아요
+    output: false
 
 # 검색엔진용 사이트맵(/sitemap.xml) 자동 생성 — GitHub Pages 기본 지원 플러그인
 plugins:

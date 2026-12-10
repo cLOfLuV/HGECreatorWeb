@@ -163,3 +163,33 @@ collections:
         max: 4
         required: false
         hint: "1이 큰 카드(커버 스토리), 2~4는 작은 카드"
+
+  # ───────── 자료실 ─────────
+  - name: resources
+    label: 자료실
+    label_singular: 자료
+    description: "hgecreator.com/resources/ 자료실에 올라가는 파일입니다. '공개'를 켜고 저장하면 1~2분 뒤 사이트에 나옵니다."
+    folder: _resources
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} · {{category}}"
+    sortable_fields: [date, title, category]
+    media_folder: /files/resources
+    public_folder: /files/resources
+    fields:
+      - { name: title, label: 자료 이름, widget: string, hint: "예) 버츄얼 크리에이터 개인정보 보호 가이드" }
+      - { name: desc, label: 짧은 설명, widget: text, required: false, hint: "1~2문장. 자료 이름 아래에 나옵니다." }
+      - name: category
+        label: 분류
+        widget: select
+        options: [가이드, 양식·템플릿, 소개서, 기타]
+        default: 가이드
+      - { name: file, label: 파일, widget: file, hint: "PDF, ZIP, PPTX 등. 파일 이름은 영문으로 해 두면 주소가 깔끔해요." }
+      - { name: thumb, label: 미리보기 이미지 (선택), widget: image, required: false, hint: "비워 두면 PDF는 첫 페이지가 자동으로 썸네일이 돼요. 직접 넣을 때는 세로 3:4 이미지를 권장해요." }
+      - { name: date, label: 등록일, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: title_en, label: 영어 페이지용 이름 (선택), widget: string, required: false, hint: "비워 두면 영어 페이지에도 한국어 이름이 나와요." }
+      - { name: desc_en, label: 영어 페이지용 설명 (선택), widget: text, required: false }
+      - { name: published, label: 공개, widget: boolean, default: true, hint: "끄면 사이트에서 숨겨집니다." }
