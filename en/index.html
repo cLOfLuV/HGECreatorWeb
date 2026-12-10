@@ -445,6 +445,52 @@ footer a:hover { color:var(--muted); }
   .astat .l { font-size:.72rem; }
 }
 
+/* ── 크리에이터 콜라보 영상 슬라이드 (관리자 '영상' → /videos.json, 0개면 숨김) ── */
+#clips { padding:4.5rem 0 3.5rem; overflow:hidden; }
+#clips .sec { padding-top:0; padding-bottom:0; }
+.clips-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; }
+.clips-viewport { position:relative; overflow:hidden; padding:.4rem 0 .8rem;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%); }
+.clips-track { display:flex; gap:16px; width:max-content; animation:clips-run var(--clips-dur,60s) linear infinite; }
+.clips-viewport:hover .clips-track, .clips-viewport.hold .clips-track { animation-play-state:paused; }
+@keyframes clips-run { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.clip { position:relative; flex:none; height:220px; aspect-ratio:16/9; border-radius:14px; overflow:hidden; cursor:pointer; border:0; padding:0; background:#0f1f2e; box-shadow:0 8px 26px rgba(15,31,46,.16); transition:transform .25s, box-shadow .25s; font-family:inherit; text-align:left; }
+.clip.short { aspect-ratio:9/16; }
+.clip:hover, .clip:focus-visible { transform:translateY(-4px); box-shadow:0 14px 34px rgba(26,143,207,.28); outline:none; }
+.clip img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.clip:hover img { transform:scale(1.05); }
+.clip::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,20,35,0) 45%,rgba(10,20,35,.82) 100%); }
+.clip-play { position:absolute; z-index:2; left:50%; top:46%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .25s; }
+.clip:hover .clip-play { transform:translate(-50%,-50%) scale(1.1); }
+.clip-play svg { width:20px; height:20px; margin-left:3px; fill:var(--acc); }
+.clip-badge { position:absolute; z-index:2; top:.7rem; left:.7rem; font-family:'Space Mono',monospace; font-size:.58rem; letter-spacing:1.5px; padding:.2rem .55rem; border-radius:999px; background:#ff3b5c; color:#fff; }
+.clip-info { position:absolute; z-index:2; left:.9rem; right:.9rem; bottom:.75rem; color:#fff; }
+.clip-name { font-weight:700; font-size:.95rem; line-height:1.3; text-shadow:0 1px 6px rgba(0,0,0,.4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.clip-game { font-size:.74rem; opacity:.85; margin-top:.15rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.clip.short .clip-name { font-size:.85rem; }
+.clips-modal { position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center; padding:1.2rem; background:rgba(8,16,28,.82); backdrop-filter:blur(6px); }
+.clips-modal[hidden] { display:none; }
+.clips-box { width:min(960px,100%); }
+.clips-box.short { width:min(380px,100%); }
+.clips-frame { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.clips-box.short .clips-frame { aspect-ratio:9/16; max-height:78vh; margin:0 auto; }
+.clips-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.clips-cap { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:.9rem; color:#eaf3fb; }
+.clips-cap b { font-size:1rem; }
+.clips-cap span { font-size:.82rem; opacity:.75; margin-left:.5rem; }
+.clips-ch { flex:none; padding:.5rem 1rem; border-radius:999px; background:#fff; color:#0f1f2e; font-size:.8rem; font-weight:700; }
+.clips-x { position:absolute; top:1rem; right:1.2rem; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; font-size:1.3rem; cursor:pointer; }
+@media (max-width:768px) {
+  #clips { padding:3rem 0 2.5rem; }
+  .clip { height:170px; }
+  .clips-track { gap:12px; }
+  .clips-cap { flex-direction:column; align-items:flex-start; gap:.6rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .clips-viewport { overflow-x:auto; }
+  .clips-track { animation:none; }
+}
+
 /* ── HGE UNIVERSE 미리보기 (웹진 /universe/feed.json에서 자동으로 채워짐) ── */
 .uv-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:2.5rem; }
 .uv-more { display:inline-flex; align-items:center; min-height:44px; padding:0 1.4rem; border-radius:999px; border:1.5px solid var(--acc); background:var(--bg3); font-family:'Space Mono',monospace; font-size:.78rem; font-weight:700; letter-spacing:1px; color:var(--acc); transition:all .2s; white-space:nowrap; }
@@ -546,6 +592,24 @@ footer a:hover { color:var(--muted); }
   </div>
 </section>
 
+
+<!-- ①-0 크리에이터 콜라보 영상 슬라이드 (관리자 화면 '영상'에서 등록 → /videos.json, 0개면 숨김) -->
+<section id="clips" hidden>
+  <div class="sec">
+    <div class="clips-head reveal">
+      <div>
+        <div class="sec-label">CREATOR CLIPS</div>
+        <h2 class="sec-title">Creator Collab Clips</h2>
+        <p class="sec-desc">Real collab streams and shorts by HGE Creator members. Tap a card to play it right here.</p>
+      </div>
+    </div>
+  </div>
+  <div class="clips-viewport" id="clips-viewport"><div class="clips-track" id="clips-track"></div></div>
+</section>
+<div class="clips-modal" id="clips-modal" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="clips-x" type="button" aria-label="Close">✕</button>
+  <div class="clips-box"><div class="clips-frame"></div><div class="clips-cap"></div></div>
+</div>
 
 <!-- ① VOD -->
 <section id="vod">
@@ -1492,6 +1556,58 @@ loadCreators();
       sec.hidden=false;
     })
     .catch(()=>{});
+})();
+</script>
+<script>
+/* ── 크리에이터 콜라보 영상 슬라이드 ── */
+(function(){
+  var EN=true;
+  var sec=document.getElementById('clips'), track=document.getElementById('clips-track'), vp=document.getElementById('clips-viewport'), modal=document.getElementById('clips-modal');
+  if(!sec||!track) return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function parse(u){
+    var m=String(u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); if(!m) return null;
+    var t=String(u).match(/[?&#](?:t|start)=([\dhms]+)/), s=0;
+    if(t){ var x=t[1]; if(/^\d+$/.test(x)) s=+x; else { var h=x.match(/(\d+)h/),mi=x.match(/(\d+)m/),se=x.match(/(\d+)s/); s=(h?+h[1]*3600:0)+(mi?+mi[1]*60:0)+(se?+se[1]:0); } }
+    return {id:m[1], short:/shorts\//.test(u), start:s};
+  }
+  function card(v){
+    var g=(EN&&v.game_en)?v.game_en:v.game;
+    return '<button type="button" class="clip'+(v.short?' short':'')+'" data-i="'+v.i+'">'
+      +'<img src="https://i.ytimg.com/vi/'+v.id+'/'+(v.short?'oar2.jpg':'maxresdefault.jpg')+'" data-fb="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute(\'data-fb\')}" alt="" loading="lazy">'
+      +(v.short?'<span class="clip-badge">SHORTS</span>':'')
+      +'<span class="clip-play"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></span>'
+      +'<span class="clip-info"><span class="clip-name" style="display:block">'+esc(v.creator)+'</span>'+(g?'<span class="clip-game" style="display:block">'+esc(g)+'</span>':'')+'</span></button>';
+  }
+  var list=[];
+  function open(i){
+    var v=list[i]; if(!v) return;
+    var box=modal.querySelector('.clips-box'); box.classList.toggle('short',v.short);
+    box.querySelector('.clips-frame').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1'+(v.start?'&start='+v.start:'')+'" title="'+esc(v.creator)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    var g=(EN&&v.game_en)?v.game_en:v.game;
+    box.querySelector('.clips-cap').innerHTML='<div><b>'+esc(v.creator)+'</b>'+(g?'<span>'+esc(g)+'</span>':'')+'</div>'
+      +(v.channel?'<a class="clips-ch" href="'+esc(v.channel)+'" target="_blank" rel="noopener">'+(EN?'Visit channel →':'채널 보기 →')+'</a>':'');
+    modal.hidden=false; document.body.style.overflow='hidden';
+  }
+  function close(){ modal.hidden=true; modal.querySelector('.clips-frame').innerHTML=''; document.body.style.overflow=''; }
+  modal.addEventListener('click',function(e){ if(e.target===modal||e.target.closest('.clips-x')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) close(); });
+  track.addEventListener('click',function(e){ var b=e.target.closest('.clip'); if(b) open(+b.getAttribute('data-i')); });
+  vp.addEventListener('touchstart',function(){vp.classList.add('hold');},{passive:true});
+  vp.addEventListener('touchend',function(){setTimeout(function(){vp.classList.remove('hold');},1500);},{passive:true});
+  fetch('/videos.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[];}).then(function(d){
+    list=(d||[]).map(function(v){var p=parse(v.url); if(!p) return null; return Object.assign({},v,p);}).filter(Boolean);
+    list.sort(function(a,b){ var ao=a.order||1e9, bo=b.order||1e9; if(ao!==bo) return ao-bo; return String(b.date).localeCompare(String(a.date)); });
+    if(!list.length) return;
+    list.forEach(function(v,i){v.i=i;});
+    var one=list.map(card).join(''), html=one, reps=1;
+    sec.hidden=false;
+    track.innerHTML=html;
+    /* 화면보다 충분히 길어지도록 반복한 뒤, 끊김 없이 돌도록 한 벌 더 붙여요 */
+    while(track.scrollWidth<vp.clientWidth*1.2 && reps<12){ html+=one; reps++; track.innerHTML=html; }
+    track.innerHTML=html+html;
+    track.style.setProperty('--clips-dur',Math.max(30,list.length*reps*5)+'s');
+  }).catch(function(){});
 })();
 </script>
 </body>

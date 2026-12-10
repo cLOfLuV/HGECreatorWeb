@@ -193,3 +193,26 @@ collections:
       - { name: title_en, label: 영어 페이지용 이름 (선택), widget: string, required: false, hint: "비워 두면 영어 페이지에도 한국어 이름이 나와요." }
       - { name: desc_en, label: 영어 페이지용 설명 (선택), widget: text, required: false }
       - { name: published, label: 공개, widget: boolean, default: true, hint: "끄면 사이트에서 숨겨집니다." }
+
+  # ───────── 메인 영상 슬라이드 ─────────
+  - name: videos
+    label: 영상
+    label_singular: 영상
+    description: "hgecreator.com 메인 위쪽 '크리에이터 콜라보 영상' 슬라이드에 흘러가는 유튜브 영상·쇼츠입니다. 유튜브 주소와 크리에이터 이름만 넣으면 돼요."
+    folder: _videos
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{creator}} · {{game}}"
+    sortable_fields: [date, creator, order]
+    fields:
+      - { name: url, label: 유튜브 주소, widget: string, pattern: ['(youtube\.com|youtu\.be)', '유튜브 주소를 넣어 주세요'], hint: "영상(watch?v=…, youtu.be/…)이나 쇼츠(youtube.com/shorts/…) 주소를 그대로 붙여 넣으세요. 쇼츠는 자동으로 세로 카드가 돼요." }
+      - { name: creator, label: 크리에이터 이름, widget: string, hint: "카드 아래에 나오는 이름이에요." }
+      - { name: channel, label: 크리에이터 채널 주소 (선택), widget: string, required: false, hint: "치지직·SOOP·유튜브 채널 주소. 넣으면 영상 재생 창에 '채널 보기' 버튼이 생겨요." }
+      - { name: game, label: 게임 이름 (선택), widget: string, required: false }
+      - { name: game_en, label: 영어 페이지용 게임 이름 (선택), widget: string, required: false }
+      - { name: date, label: 등록일, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: order, label: 순서 (선택), widget: number, value_type: int, min: 1, required: false, hint: "작은 숫자가 앞에 나와요. 비워 두면 최근 등록한 영상이 앞에 와요." }
+      - { name: published, label: 공개, widget: boolean, default: true, hint: "끄면 슬라이드에서 빠져요." }
