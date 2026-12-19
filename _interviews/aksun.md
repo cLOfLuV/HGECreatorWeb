@@ -36,8 +36,8 @@ tags:
   - 악선
   - 웨이웨이
 published: true
-featured: false
-featured_order: null
+featured: true
+featured_order: 1
 ---
 
 
