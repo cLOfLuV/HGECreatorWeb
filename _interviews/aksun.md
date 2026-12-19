@@ -25,7 +25,7 @@ lead: |-
   귀물 디자인 곳곳에 백제 금동대향로 같은 한국의 흔적을 숨겨 두었다고 하는데요. 
   내러티브를 둘러싼 갈림길, 스트리머가 처음 게임을 켜던 날의 조마조마함부터 한국 테마 보스레이드라는 다음 목표까지, 콘텐츠·내러티브 기획을 맡은 개발자에게 들어봤습니다.
 game:
-  show: false
+  show: true
   name: 악선 (AKSUN)
   steam: https://store.steampowered.com/app/3129360/Aksun/
   image: /universe/images/uploads/aksun-game.jpg
