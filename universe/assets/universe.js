@@ -24,7 +24,7 @@
       var a = el.querySelector('a');
       var src = (a && a.getAttribute('href')) || t;
       var m = src.match(YT);
-      return m ? m[1] : null;
+      return m ? { id: m[1], short: /\/shorts\//i.test(src) } : null;
     };
 
     /* 사진 → 캡션 달린 figure, 유튜브 주소 → 영상 */
@@ -43,10 +43,11 @@
         el.replaceWith(fig);
         return;
       }
-      var id = videoId(el);
-      if (id) {
+      var v = videoId(el);
+      if (v) {
+        var id = v.id;
         var box = document.createElement('div');
-        box.className = 'u-video';
+        box.className = v.short ? 'u-video u-video-short' : 'u-video';
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + id;
         f.title = 'YouTube 영상';
