@@ -3,9 +3,9 @@ layout: null
 permalink: /videos.json
 sitemap: false
 ---
-{%- comment -%} 메인 '크리에이터 영상' 슬라이드용 목록. 관리자 화면 '영상'에서 등록한 것 중 공개된 것만, 정렬은 메인 페이지에서 해요 {%- endcomment -%}
+{%- comment -%} 메인 '크리에이터 영상' 슬라이드용 목록. 관리자 화면 '영상'에서 등록한 것 중 공개된 것만, 정렬은 메인 페이지에서 해요. 유튜브 주소 필드 이름을 url로 하면 Jekyll의 문서 주소(url)와 겹쳐서 youtube를 씁니다 {%- endcomment -%}
 {%- assign vs = site.videos | where: "published", true -%}
 [{%- for v in vs %}
-  {"url": {{ v.url | jsonify }}, "creator": {{ v.creator | jsonify }}, "channel": {{ v.channel | default: "" | jsonify }}, "game": {{ v.game | default: "" | jsonify }}, "game_en": {{ v.game_en | default: "" | jsonify }}, "date": {{ v.date | date: "%Y-%m-%d" | jsonify }}, "order": {{ v.order | default: 0 | jsonify }}}{% unless forloop.last %},{% endunless %}
+  {"url": {{ v.youtube | jsonify }}, "creator": {{ v.creator | jsonify }}, "channel": {{ v.channel | default: "" | jsonify }}, "game": {{ v.game | default: "" | jsonify }}, "game_en": {{ v.game_en | default: "" | jsonify }}, "date": {{ v.date | date: "%Y-%m-%d" | jsonify }}, "order": {{ v.order | default: 0 | jsonify }}}{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]

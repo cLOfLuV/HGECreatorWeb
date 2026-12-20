@@ -208,7 +208,7 @@ collections:
     summary: "{{creator}} · {{game}}"
     sortable_fields: [date, creator, order]
     fields:
-      - { name: url, label: 유튜브 주소, widget: string, pattern: ['(youtube\.com|youtu\.be)', '유튜브 주소를 넣어 주세요'], hint: "영상(watch?v=…, youtu.be/…)이나 쇼츠(youtube.com/shorts/…) 주소를 그대로 붙여 넣으세요. 쇼츠는 자동으로 세로 카드가 돼요." }
+      - { name: youtube, label: 유튜브 주소, widget: string, pattern: ['(youtube\.com|youtu\.be)', '유튜브 주소를 넣어 주세요'], hint: "영상(watch?v=…, youtu.be/…)이나 쇼츠(youtube.com/shorts/…) 주소를 그대로 붙여 넣으세요. 쇼츠는 자동으로 세로 카드가 돼요." }
       - { name: creator, label: 크리에이터 이름, widget: string, hint: "카드 아래에 나오는 이름이에요." }
       - { name: channel, label: 크리에이터 채널 주소 (선택), widget: string, required: false, hint: "치지직·SOOP·유튜브 채널 주소. 넣으면 영상 재생 창에 '채널 보기' 버튼이 생겨요." }
       - { name: game, label: 게임 이름 (선택), widget: string, required: false }
