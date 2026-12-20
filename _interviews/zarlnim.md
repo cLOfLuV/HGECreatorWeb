@@ -30,8 +30,8 @@ tags:
   - 그림
   - 잘님
 published: true
-featured: true
-featured_order: 2
+featured: false
+featured_order: null
 ---
 
 
