@@ -30,8 +30,8 @@ tags:
   - 이터널리턴
   - 폴라곰
 published: true
-featured: false
-featured_order: null
+featured: true
+featured_order: 3
 ---
 
 
