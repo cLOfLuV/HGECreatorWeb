@@ -32,8 +32,9 @@
   {%- endif %}
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
   "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
-  "author": {"@type": "Person", "name": {{ page.author | default: "HGE Universe 편집부" | jsonify }}},
-  "publisher": {"@type": "Organization", "name": "HGE Creator", "url": "https://hgecreator.com/", "logo": {"@type": "ImageObject", "url": "https://hgecreator.com/android-chrome-512x512.png"}},
+  "author": {"@type": "Person", "name": {{ page.author | default: "HGE Universe 편집부" | jsonify }}, "url": "https://hgecreator.com/universe/about/"},
+  "publisher": {"@type": "Organization", "@id": "https://hgecreator.com/#org", "name": "HGE Creator", "url": "https://hgecreator.com/", "logo": {"@type": "ImageObject", "url": "https://hgecreator.com/android-chrome-512x512.png"}, "sameAs": ["https://x.com/HGE_Creator"]},
+  "isPartOf": {"@type": "WebSite", "name": "HGE Universe", "url": "https://hgecreator.com/universe/"},
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
   "articleSection": {{ page.category | jsonify }},
   "keywords": {{ page.tags | join: ", " | jsonify }},
