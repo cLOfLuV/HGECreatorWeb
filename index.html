@@ -42,7 +42,8 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@700;900&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; font-size:16px; }
@@ -567,8 +568,7 @@ footer a:hover { color:var(--muted); }
   .uv-mini .uv-title { font-size:.88rem; }
 }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/css/hge-2026.css?v=4">
+<link rel="stylesheet" href="/css/hge-2026.css?v=5">
 </head>
 <body>
 
@@ -588,7 +588,7 @@ footer a:hover { color:var(--muted); }
   <div class="nav-sns">
     <a href="https://x.com/HGE_Creator" target="_blank" title="X">𝕏</a>
     <a href="https://hgecreator.com" target="_blank" title="Web">W</a>
-    <a href="./en/" class="lang-btn">🌐 EN</a>
+    <a href="./en/" class="lang-btn">EN</a>
   </div>
 </nav>
 
@@ -611,7 +611,7 @@ footer a:hover { color:var(--muted); }
     <h1 class="hero-h1 hero-logo"><img src="/images/brand/hge-logo-white.png" alt="HGE Creator" width="560" height="514"></h1>
     <p class="hero-sub">게임을 통해 성장하는 크리에이터!<br>게임과 크리에이터의 상생 플랫폼, HGE Creator</p>
     <div class="hero-actions">
-      <a href="https://forms.gle/XkWVdjBBJGy3YjHK7" class="btn-fill" target="_blank" rel="noopener noreferrer">게임 콜라보 신청하기 →</a>
+      <a href="https://forms.gle/XkWVdjBBJGy3YjHK7" class="btn-fill" target="_blank" rel="noopener noreferrer">게임 콜라보 신청하기</a>
       <a href="#vod" class="btn-out">콜라보 게임 보기</a>
     </div>
   </div>
@@ -641,9 +641,8 @@ footer a:hover { color:var(--muted); }
 <!-- ①-0 크리에이터 콜라보 영상 슬라이드 (관리자 화면 '영상'에서 등록 → /videos.json, 0개면 숨김) -->
 <section id="clips" hidden>
   <div class="sec">
-    <div class="clips-head reveal">
+    <div class="clips-head">
       <div>
-        <div class="sec-label">CREATOR CLIPS</div>
         <h2 class="sec-title">크리에이터 콜라보 영상</h2>
         <p class="sec-desc">HGE Creator 크리에이터들이 실제로 방송한 콜라보 영상이에요. 카드를 누르면 여기서 바로 재생돼요.</p>
       </div>
@@ -659,13 +658,12 @@ footer a:hover { color:var(--muted); }
 <!-- ① VOD -->
 <section id="vod">
   <div class="sec">
-    <div class="sec-head reveal" style="margin-bottom:2rem;">
-      <div class="sec-label">COLLAB BROADCASTS</div>
+    <div class="sec-head" style="margin-bottom:2rem;">
       <h2 class="sec-title">최근 진행 콜라보 게임</h2>
       <p class="sec-desc">최근 6개월간 진행한 콜라보 게임들이에요.</p>
     </div>
 
-    <div class="chip-row reveal">
+    <div class="chip-row">
       <button class="chip on" data-f="all">ALL</button>
       <button class="chip" data-f="horror">공포</button>
       <button class="chip" data-f="rpg">RPG / 액션</button>
@@ -675,30 +673,28 @@ footer a:hover { color:var(--muted); }
       <button class="chip" data-f="casual">캐주얼</button>
     </div>
 
-    <div class="vod-grid reveal">
+    <div class="vod-grid">
 
       <!-- Row 1: 백룸컴퍼니(feat) + 비행?청춘!(feat) -->
       <a class="vod-card vod-feat" href="#" data-cat="horror">
         <div class="vod-thumb vt1">
           <div class="v-ov"></div>
-          <span class="v-tag">공포 / 멀티</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">백룸컴퍼니</div>
-          <p class="v-meta"><span>공포 / 멀티플레이</span><span class="dot">·</span><span>2025</span></p>
+          <p class="v-meta"><span>공포 / 멀티플레이</span><span>2025</span></p>
         </div>
       </a>
 
       <a class="vod-card vod-feat" href="#" data-cat="novel">
         <div class="vod-thumb vt2">
           <div class="v-ov"></div>
-          <span class="v-tag">비주얼 노벨 / 인디</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">비행? 청춘!</div>
-          <p class="v-meta"><span>크리에이터 83명 참여</span><span class="dot">·</span><span>2024</span></p>
+          <p class="v-meta"><span>비주얼 노벨 / 인디, 크리에이터 83명 참여</span><span>2024</span></p>
         </div>
       </a>
 
@@ -706,24 +702,22 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card vod-feat" href="#" data-cat="rpg">
         <div class="vod-thumb vt3">
           <div class="v-ov"></div>
-          <span class="v-tag">RPG / 액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">페블나이츠</div>
-          <p class="v-meta"><span>RPG / 액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>RPG / 액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card vod-feat" href="#" data-cat="horror">
         <div class="vod-thumb vt4">
           <div class="v-ov"></div>
-          <span class="v-tag">공포 / 스토리</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">전국퇴마사협회</div>
-          <p class="v-meta"><span>공포 / 스토리</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>공포 / 스토리</span><span>2026</span></p>
         </div>
       </a>
 
@@ -731,144 +725,132 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt33">
           <div class="v-ov"></div>
-          <span class="v-tag">캐주얼 / 액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Water is heavy</div>
-          <p class="v-meta"><span>캐주얼 / 액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>캐주얼 / 액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt34">
           <div class="v-ov"></div>
-          <span class="v-tag">카드 / 액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Seferia Matrix</div>
-          <p class="v-meta"><span>카드 / 액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>카드 / 액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="novel">
         <div class="vod-thumb vt35">
           <div class="v-ov"></div>
-          <span class="v-tag">비주얼 노벨</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">EULA ~2026 인류 창작 보고서~</div>
-          <p class="v-meta"><span>비주얼 노벨</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>비주얼 노벨</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt36">
           <div class="v-ov"></div>
-          <span class="v-tag">로그라이크 / 액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">악선</div>
-          <p class="v-meta"><span>로그라이크 / 액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>로그라이크 / 액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt37">
           <div class="v-ov"></div>
-          <span class="v-tag">액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">어메이징 슬롯 서바이버</div>
-          <p class="v-meta"><span>액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt38">
           <div class="v-ov"></div>
-          <span class="v-tag">그림 / 힐링</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Drawquarium</div>
-          <p class="v-meta"><span>그림 / 힐링</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>그림 / 힐링</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt39">
           <div class="v-ov"></div>
-          <span class="v-tag">전략 / 액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Ember And Blade</div>
-          <p class="v-meta"><span>전략 / 액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>전략 / 액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt40">
           <div class="v-ov"></div>
-          <span class="v-tag">액션 / 멀티</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Catch Me If You Seoul</div>
-          <p class="v-meta"><span>액션 / 멀티</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>액션 / 멀티</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt41">
           <div class="v-ov"></div>
-          <span class="v-tag">모바일 / 액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">설레는 : 운빨 도깨비</div>
-          <p class="v-meta"><span>모바일 / 액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>모바일 / 액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt42">
           <div class="v-ov"></div>
-          <span class="v-tag">협동 / 멀티</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">마법 주문 팀</div>
-          <p class="v-meta"><span>협동 / 멀티</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>협동 / 멀티</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt43">
           <div class="v-ov"></div>
-          <span class="v-tag">샌드박스 / 협동</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Core Keeper</div>
-          <p class="v-meta"><span>샌드박스 / 협동</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>샌드박스 / 협동</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="novel">
         <div class="vod-thumb vt44">
           <div class="v-ov"></div>
-          <span class="v-tag">여성향 / 비주얼 노벨</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Re:dive Wonderland</div>
-          <p class="v-meta"><span>여성향 / 비주얼 노벨</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>여성향 / 비주얼 노벨</span><span>2026</span></p>
         </div>
       </a>
 
@@ -876,49 +858,45 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="story">
         <div class="vod-thumb vt5">
           <div class="v-ov"></div>
-          <span class="v-tag">내러티브 / 스토리</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">소희</div>
-          <p class="v-meta"><span>내러티브 / 스토리</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>내러티브 / 스토리</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="puzzle">
         <div class="vod-thumb vt6">
           <div class="v-ov"></div>
-          <span class="v-tag">퍼즐 / 어드벤처</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">흰피톨</div>
-          <p class="v-meta"><span>퍼즐 / 어드벤처</span><span class="dot">·</span><span>2024</span></p>
+          <p class="v-meta"><span>퍼즐 / 어드벤처</span><span>2024</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt7">
           <div class="v-ov"></div>
-          <span class="v-tag">오토 배틀 / RPG</span>
-          <span class="v-ftag" style="background:rgba(0,184,160,.15);border-color:rgba(0,184,160,.4);color:#007a6a;">출시 동시</span>
+          <span class="v-ftag">출시 동시</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">글라디메이커</div>
-          <p class="v-meta"><span>오토 배틀 / RPG</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>오토 배틀 / RPG</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt8">
           <div class="v-ov"></div>
-          <span class="v-tag">캐주얼 / 시뮬레이션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">타이니 아쿠아리움</div>
-          <p class="v-meta"><span>크리에이터 58명</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>캐주얼 / 시뮬레이션, 크리에이터 58명</span><span>2026</span></p>
         </div>
       </a>
 
@@ -926,49 +904,45 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="horror">
         <div class="vod-thumb vt9">
           <div class="v-ov"></div>
-          <span class="v-tag">공포 / 스토리</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">위니언 바이러스</div>
-          <p class="v-meta"><span>공포 / 스토리</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>공포 / 스토리</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="horror">
         <div class="vod-thumb vt10">
           <div class="v-ov"></div>
-          <span class="v-tag">공포 / 스토리</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">The Coma</div>
-          <p class="v-meta"><span>공포 / 스토리</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>공포 / 스토리</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt11">
           <div class="v-ov"></div>
-          <span class="v-tag">3D 로그라이트</span>
-          <span class="v-ftag" style="background:rgba(124,111,223,.15);border-color:rgba(124,111,223,.4);color:#5a4ab0;">HGE 독점 선공개</span>
+          <span class="v-ftag">HGE 독점 선공개</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">7Trials</div>
-          <p class="v-meta"><span>3D 로그라이트</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>3D 로그라이트</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt12">
           <div class="v-ov"></div>
-          <span class="v-tag">농장 경영</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Cosmic Coop</div>
-          <p class="v-meta"><span>농장 경영</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>농장 경영</span><span>2026</span></p>
         </div>
       </a>
 
@@ -976,48 +950,44 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt13">
           <div class="v-ov"></div>
-          <span class="v-tag">액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">마지막 슬라이드는 네 몫이야</div>
-          <p class="v-meta"><span>액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt14">
           <div class="v-ov"></div>
-          <span class="v-tag">SRPG</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">스타더스트 : 별과 마녀</div>
-          <p class="v-meta"><span>SRPG</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>SRPG</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="horror">
         <div class="vod-thumb vt15">
           <div class="v-ov"></div>
-          <span class="v-tag">1인칭 / 공포</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">아라하 : 이은도의 저주</div>
-          <p class="v-meta"><span>1인칭 / 공포</span><span class="dot">·</span><span>2020</span></p>
+          <p class="v-meta"><span>1인칭 / 공포</span><span>2020</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt16">
           <div class="v-ov"></div>
-          <span class="v-tag">비주얼 노벨</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">공고소녀</div>
-          <p class="v-meta"><span>비주얼 노벨</span><span class="dot">·</span><span>2025</span></p>
+          <p class="v-meta"><span>비주얼 노벨</span><span>2025</span></p>
         </div>
       </a>
 
@@ -1025,48 +995,44 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="horror">
         <div class="vod-thumb vt17">
           <div class="v-ov"></div>
-          <span class="v-tag">공포 / 협동</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Quiet</div>
-          <p class="v-meta"><span>공포 / 협동</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>공포 / 협동</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="story">
         <div class="vod-thumb vt18">
           <div class="v-ov"></div>
-          <span class="v-tag">역사 / 시뮬레이션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">그날의 신문</div>
-          <p class="v-meta"><span>역사 / 시뮬레이션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>역사 / 시뮬레이션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="horror">
         <div class="vod-thumb vt19">
           <div class="v-ov"></div>
-          <span class="v-tag">공포</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">The Coma 2B</div>
-          <p class="v-meta"><span>공포</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>공포</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="puzzle">
         <div class="vod-thumb vt20">
           <div class="v-ov"></div>
-          <span class="v-tag">퍼즐 / 협동</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">냉장고에 넣어버려!</div>
-          <p class="v-meta"><span>퍼즐 / 협동</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>퍼즐 / 협동</span><span>2026</span></p>
         </div>
       </a>
 
@@ -1074,48 +1040,44 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="rpg">
         <div class="vod-thumb vt21">
           <div class="v-ov"></div>
-          <span class="v-tag">TPS / 협동</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Backroom Cleaners</div>
-          <p class="v-meta"><span>TPS / 협동</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>TPS / 협동</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt22">
           <div class="v-ov"></div>
-          <span class="v-tag">플랫포머</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">PACOSTEP</div>
-          <p class="v-meta"><span>플랫포머</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>플랫포머</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt23">
           <div class="v-ov"></div>
-          <span class="v-tag">비주얼 노벨</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">빈 칸을 채워줘!#1</div>
-          <p class="v-meta"><span>비주얼 노벨</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>비주얼 노벨</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="horror">
         <div class="vod-thumb vt24">
           <div class="v-ov"></div>
-          <span class="v-tag">1인칭 / 공포</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Lobotomy</div>
-          <p class="v-meta"><span>1인칭 / 공포</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>1인칭 / 공포</span><span>2026</span></p>
         </div>
       </a>
 
@@ -1123,48 +1085,44 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="rhythm">
         <div class="vod-thumb vt25">
           <div class="v-ov"></div>
-          <span class="v-tag">리듬게임</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Nientum - Op.ZERO</div>
-          <p class="v-meta"><span>리듬게임</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>리듬게임</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="action">
         <div class="vod-thumb vt26">
           <div class="v-ov"></div>
-          <span class="v-tag">액션</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Kaiju Harvest</div>
-          <p class="v-meta"><span>액션</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>액션</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="horror">
         <div class="vod-thumb vt27">
           <div class="v-ov"></div>
-          <span class="v-tag">공포 / 협동</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">CODE EXIT</div>
-          <p class="v-meta"><span>공포 / 협동</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>공포 / 협동</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt28">
           <div class="v-ov"></div>
-          <span class="v-tag">협동 / IP</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">얀데레 바이러스</div>
-          <p class="v-meta"><span>협동 / IP</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>협동 / IP</span><span>2026</span></p>
         </div>
       </a>
 
@@ -1172,48 +1130,44 @@ footer a:hover { color:var(--muted); }
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt29">
           <div class="v-ov"></div>
-          <span class="v-tag">비주얼 노벨</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">프렌치 커넥션</div>
-          <p class="v-meta"><span>비주얼 노벨</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>비주얼 노벨</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt30">
           <div class="v-ov"></div>
-          <span class="v-tag">비주얼 노벨</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Come To My Party!</div>
-          <p class="v-meta"><span>비주얼 노벨</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>비주얼 노벨</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt31">
           <div class="v-ov"></div>
-          <span class="v-tag">비주얼 노벨</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">귀귀살전</div>
-          <p class="v-meta"><span>비주얼 노벨</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>비주얼 노벨</span><span>2026</span></p>
         </div>
       </a>
 
       <a class="vod-card" href="#" data-cat="casual">
         <div class="vod-thumb vt32">
           <div class="v-ov"></div>
-          <span class="v-tag">퍼즐</span>
           <div class="v-play"><div class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
         </div>
         <div class="v-info">
           <div class="v-title">Jail Dice</div>
-          <p class="v-meta"><span>퍼즐</span><span class="dot">·</span><span>2026</span></p>
+          <p class="v-meta"><span>퍼즐</span><span>2026</span></p>
         </div>
       </a>
 
@@ -1225,25 +1179,23 @@ footer a:hover { color:var(--muted); }
 <section class="cta-band" aria-label="게임사 콜라보 신청">
   <div class="sec">
     <div>
-      <p class="cta-k">FOR GAME DEVELOPERS</p>
       <h3>내 게임도 HGE 크리에이터들과<br>콜라보해 보세요</h3>
       <p class="cta-d">2,000명 이상의 크리에이터와 80개 이상의 게임이 함께했어요. 신청서를 남겨 주시면 게임에 맞는 콜라보를 함께 기획해 드려요.</p>
       <div class="cta-steps"><span><b>1</b>신청서 작성</span><span><b>2</b>담당자 연락·상담</span><span><b>3</b>크리에이터 모집·방송</span></div>
     </div>
-    <a href="https://forms.gle/XkWVdjBBJGy3YjHK7" class="btn-fill btn-lg" target="_blank" rel="noopener noreferrer">게임 콜라보 신청하기 →</a>
+    <a href="https://forms.gle/XkWVdjBBJGy3YjHK7" class="btn-fill btn-lg" target="_blank" rel="noopener noreferrer">게임 콜라보 신청하기</a>
   </div>
 </section>
 
 <!-- ①-2 HGE UNIVERSE — 웹진 미리보기 (글쓰기 화면에서 '메인 노출'한 인터뷰가 자동으로 들어옴, 0편이면 숨김) -->
 <section class="uv-section" hidden>
   <div class="sec">
-    <div class="uv-head reveal">
+    <div class="uv-head">
       <div>
-        <div class="sec-label">HGE UNIVERSE</div>
         <h2 class="sec-title">CREATOR INTERVIEW</h2>
         <p class="sec-desc">HGE Creator가 만난 크리에이터와 게임 개발팀의 이야기</p>
       </div>
-      <a class="uv-more" href="/universe/">웹진 전체보기 →</a>
+      <a class="uv-more" href="/universe/">웹진 전체보기</a>
     </div>
     <div class="uv-grid" id="uv-grid"></div>
   </div>
@@ -1252,9 +1204,8 @@ footer a:hover { color:var(--muted); }
 <!-- ② CREATORS -->
 <section id="creators" class="sec-bg2">
   <div class="sec">
-    <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;">
       <div>
-        <div class="sec-label">CREATOR ROSTER</div>
         <h2 class="sec-title">콜라보 크리에이터</h2>
         <p class="sec-desc">게임을 사랑하는 스트리머 · 리뷰어 · 2차창작 크리에이터 1,000명+</p>
       </div>
@@ -1266,8 +1217,8 @@ footer a:hover { color:var(--muted); }
     </div>
 
     <!-- 이용 경고 -->
-    <p class="creator-notice" role="note" style="margin:-1.2rem 0 2rem;padding:.75rem 1rem;border:1px solid rgba(214,69,69,.35);border-left:3px solid #d64545;border-radius:10px;background:rgba(214,69,69,.06);color:var(--muted);font-size:.8rem;line-height:1.6;">
-      <b style="color:#c03a3a;">⚠ 이용 안내</b> · 크리에이터 정보는 HGE Creator 콜라보 소개 목적으로만 게시됩니다. 상업적 목적의 수집·무단 연락 등 목적 외 이용을 금지하며, 확인 시 법적 조치를 취할 수 있습니다.
+    <p class="creator-notice" role="note">
+      <b>이용 안내</b> 크리에이터 정보는 HGE Creator 콜라보 소개 목적으로만 게시됩니다. 상업적 목적의 수집·무단 연락 등 목적 외 이용을 금지하며, 확인 시 법적 조치를 취할 수 있습니다.
     </p>
 
     <!-- 로딩 표시 -->
@@ -1288,37 +1239,36 @@ footer a:hover { color:var(--muted); }
 <!-- ③ PROJECTS -->
 <section id="projects">
   <div class="sec">
-    <div class="sec-head reveal">
-      <div class="sec-label">HGE PROJECTS</div>
+    <div class="sec-head">
       <h2 class="sec-title">진행 중인 프로젝트</h2>
       <p class="sec-desc">현재 HGE Creator가 진행 중이거나 준비 중인 프로젝트</p>
     </div>
 
-    <div class="proj-grid reveal">
+    <div class="proj-grid">
       <div class="p-card">
-        <div class="p-banner pb1"><span class="p-status ps-live">● LIVE</span><span></span></div>
+        <div class="p-banner pb1"><span class="p-status ps-live">LIVE</span><span></span></div>
         <div class="p-body">
           <div class="p-title">Virtual Dream</div>
           <p class="p-desc">버츄얼 스트리머 100인이 캐릭터로 등장하는 참여형 비주얼 노벨 게임 프로젝트</p>
-          <div class="p-meta"><span class="hi">● 진행 중</span><span>·</span><span>크리에이터 100명</span></div>
+          <div class="p-meta"><span class="hi">진행 중</span><span>크리에이터 100명</span></div>
         </div>
       </div>
       <div class="p-card">
-        <div class="p-banner pb2"><span class="p-status ps-live">● LIVE</span><span></span></div>
+        <div class="p-banner pb2"><span class="p-status ps-live">LIVE</span><span></span></div>
         <div class="p-body">
           <div class="p-title">HGE CUP</div>
           <p class="p-desc">국내 최초 인디게임 E-SPORTS. 게임사와 직접 운영하는 신개념 리그</p>
-          <div class="p-meta"><span>예정</span><span>·</span><span>모집 예정</span></div>
+          <div class="p-meta"><span>예정</span><span>모집 예정</span></div>
         </div>
       </div>
       <div class="p-card">
         <div class="p-banner pb4">
-          <span class="p-status ps-live">● 진행 중</span>
+          <span class="p-status ps-live">진행 중</span>
         </div>
         <div class="p-body">
           <div class="p-title">버츄얼 IN 홍대</div>
           <p class="p-desc">국내 최초 버츄얼 인터랙티브 부스 — 홍대 거리에서 만나는 버츄얼 크리에이터 × 인디게임 콜라보 이벤트</p>
-          <div class="p-meta"><span class="hi">● 국내최초</span><span>·</span><span>버츄얼 인터랙티브 부스</span></div>
+          <div class="p-meta"><span class="hi">국내최초</span><span>버츄얼 인터랙티브 부스</span></div>
         </div>
       </div>
     </div>
@@ -1328,9 +1278,8 @@ footer a:hover { color:var(--muted); }
 <!-- ④ ABOUT -->
 <section id="about" class="sec-bg2">
   <div class="sec">
-    <div class="about-inner reveal">
+    <div class="about-inner">
       <div>
-        <div class="sec-label">ABOUT HGE CREATOR</div>
         <h2 class="sec-title">게임과<br>크리에이터의 상생</h2>
         <p class="sec-desc" style="margin-top:1.2rem;">HGE Creator는 게임을 사랑하는 크리에이터들이 모인 커뮤니티 플랫폼입니다.<br><br>콜라보를 통해 게임 개발사와 크리에이터가 직접 연결됩니다. 진정성 있는 콘텐츠로 게임과 크리에이터, 팬이 함께 성장합니다.</p>
         <div class="pill-row"><span class="pill">스트리머 2,000+</span><span class="pill">인디게임 전문</span><span class="pill">글로벌 MCN 파트너</span><span class="pill">일본 · 중국 연계</span></div>
@@ -1348,10 +1297,9 @@ footer a:hover { color:var(--muted); }
 
 <!-- ⑤ JOIN -->
 <section id="join">
-  <div class="join-inner reveal">
+  <div class="join-inner">
     <div class="join-head">
-      <div class="sec-label">CONTACT</div>
-      <h2 class="join-title">함께 <span class="gr">성장</span>해요</h2>
+      <h2 class="join-title">함께 성장해요</h2>
       <p class="sec-desc">어떤 일로 찾아오셨나요? 맞는 곳으로 바로 안내해 드릴게요.</p>
     </div>
     <div class="join-paths">
@@ -1359,19 +1307,19 @@ footer a:hover { color:var(--muted); }
         <span class="jp-k">게임 개발사 · 퍼블리셔</span>
         <strong>게임 콜라보 신청</strong>
         <span class="jp-d">출시 예정이거나 홍보가 필요한 게임이 있다면 신청서를 남겨 주세요. 게임에 맞는 크리에이터 콜라보를 함께 기획합니다.</span>
-        <span class="jp-btn">신청서 작성하기 →</span>
+        <span class="jp-btn">신청서 작성하기</span>
       </a>
       <a class="jpath" href="https://discord.gg/WzXTnaEBeY" target="_blank" rel="noopener noreferrer">
         <span class="jp-k">스트리머 · 리뷰어 · 2차창작</span>
         <strong>크리에이터 합류</strong>
         <span class="jp-d">게임 방송을 즐기는 크리에이터라면 누구나 지원할 수 있어요. 디스코드에서 콜라보 소식을 가장 먼저 받아 보세요.</span>
-        <span class="jp-btn">디스코드 참여하기 →</span>
+        <span class="jp-btn">디스코드 참여하기</span>
       </a>
       <a class="jpath" href="mailto:kyle@hgecreator.com">
         <span class="jp-k">스폰서십 · 제휴 · 기타</span>
         <strong>파트너십 문의</strong>
         <span class="jp-d">스폰서십·협찬·이벤트 제휴 등 다양한 형태의 파트너십을 논의할 수 있습니다.</span>
-        <span class="jp-btn">이메일 보내기 →</span>
+        <span class="jp-btn">이메일 보내기</span>
         <span class="jp-mail">kyle@hgecreator.com</span>
       </a>
     </div>
@@ -1680,7 +1628,7 @@ loadCreators();
     box.querySelector('.clips-frame').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1'+(v.start?'&start='+v.start:'')+'" title="'+esc(v.creator)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     var g=(EN&&v.game_en)?v.game_en:v.game;
     box.querySelector('.clips-cap').innerHTML='<div><b>'+esc(v.creator)+'</b>'+(g?'<span>'+esc(g)+'</span>':'')+'</div>'
-      +(v.channel?'<a class="clips-ch" href="'+esc(v.channel)+'" target="_blank" rel="noopener">'+(EN?'Visit channel →':'채널 보기 →')+'</a>':'');
+      +(v.channel?'<a class="clips-ch" href="'+esc(v.channel)+'" target="_blank" rel="noopener">'+(EN?'Visit channel':'채널 보기')+'</a>':'');
     modal.hidden=false; document.body.style.overflow='hidden';
   }
   function close(){ modal.hidden=true; modal.querySelector('.clips-frame').innerHTML=''; document.body.style.overflow=''; }
@@ -1704,7 +1652,7 @@ loadCreators();
   }).catch(function(){});
 })();
 </script>
-<a class="m-cta" id="m-cta" href="https://forms.gle/XkWVdjBBJGy3YjHK7" target="_blank" rel="noopener noreferrer"><b>●</b> 게임사 콜라보 신청하기 →</a>
+<a class="m-cta" id="m-cta" href="https://forms.gle/XkWVdjBBJGy3YjHK7" target="_blank" rel="noopener noreferrer">게임사 콜라보 신청하기</a>
 <script>
 /* 모바일 하단 '게임사 콜라보 신청' 버튼: 첫 화면을 지나면 나타나고, 맨 아래 문의 칸에서는 숨겨요 */
 (function(){

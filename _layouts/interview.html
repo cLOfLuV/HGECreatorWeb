@@ -65,7 +65,7 @@ layout: universe
       <div class="u-game-text">
         <p class="u-kicker" style="color:var(--cat-ink)">이 인터뷰의 게임</p>
         <p class="u-game-name">{{ page.game.name | escape }}</p>
-        {%- if page.game.steam and page.game.steam != "" %}<a class="u-btn u-btn-ink" href="{{ page.game.steam }}" target="_blank" rel="noopener">Steam에서 보기 →</a>{% endif %}
+        {%- if page.game.steam and page.game.steam != "" %}<a class="u-btn u-btn-ink" href="{{ page.game.steam }}" target="_blank" rel="noopener">Steam에서 보기</a>{% endif %}
       </div>
     </aside>
     {%- endif %}
@@ -105,9 +105,8 @@ layout: universe
   <div class="u-hgebar">
     {% include universe-mascot.html mood="sparkle" cls="u-mascot-bar" %}
     <div class="u-hgebar-copy">
-      <p class="u-eyebrow u-eyebrow-light">HGE CREATOR</p>
       <p class="u-hgebar-text">게임을 좋아하는 크리에이터들이 모여 함께 만드는 콜라보 플랫폼</p>
     </div>
-    <a class="u-btn u-btn-white" href="/">HGE Creator 알아보기 →</a>
+    <a class="u-btn u-btn-white" href="/">HGE Creator 알아보기</a>
   </div>
 </section>
