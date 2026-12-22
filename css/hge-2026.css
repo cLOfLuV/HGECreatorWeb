@@ -389,13 +389,6 @@ footer { font-size:.86rem; color:var(--muted); }
 
 /* 콜라보 게임 카드 (관리자 화면 '콜라보 게임'에서 등록) */
 .vod-card, .vod-card:hover { cursor:default; }
-a.vod-thumb { cursor:pointer; }
-a.vod-thumb:focus-visible { clip-path:none; }
-.vod-card .v-play { opacity:0; } .vod-card a.vod-thumb:hover .v-play, .vod-card a.vod-thumb:focus-visible .v-play { opacity:1; }
-.v-pbtn, .vod-card .v-pbtn { background:var(--yel); backdrop-filter:none; } .v-pbtn svg { fill:var(--ink); }
-.v-links { display:flex; flex-wrap:wrap; gap:.2rem .9rem; margin-top:.35rem; }
-.v-links a { font-size:.86rem; font-weight:600; color:var(--acc); text-decoration:underline; text-underline-offset:3px; }
-.v-links a:hover { color:var(--ink); }
 .creator-count { margin-bottom:1rem; font-size:1.05rem; color:var(--ink); }
 .creator-count b { font-family:var(--head); font-weight:800; font-size:1.5em; color:var(--acc-d); }
 
