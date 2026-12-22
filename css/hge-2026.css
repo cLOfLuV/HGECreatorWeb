@@ -322,8 +322,8 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--acc); outline-of
 .c-card:hover .c-name { color:var(--acc); }
 .c-tag { font-size:.84rem; margin-bottom:.15rem; }
 .c-tbadge { padding:0; border:0; background:none; font-size:.8rem; font-weight:500; margin-top:0; color:var(--ink2); }
-.creator-notice, .creator-notice[role] { margin:-.6rem 0 2rem; padding:1.1rem 1.3rem; border-radius:4px !important; background:#b3261e; color:#fff; font-size:.98rem; font-weight:500; line-height:1.7; }
-.creator-notice b { display:block; font-size:1.1rem; font-weight:700; color:#fff; }
+.creator-notice, .creator-notice[role] { margin:-.8rem 0 2rem; padding:.85rem 1.1rem; border-radius:0 !important; background:#fbe3e0; color:#6b1f19; font-size:.88rem; line-height:1.7; }
+.creator-notice b { margin-right:.5rem; font-weight:700; color:#b3261e; }
 
 .p-card, .p-card:hover { background:none; border:0; border-radius:0; box-shadow:none; transform:none; overflow:visible; }
 .p-banner { height:auto; aspect-ratio:16/9; border-radius:4px; }
@@ -355,6 +355,100 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--acc); outline-of
 .more-btn:hover { transform:none; }
 footer { font-size:.86rem; color:var(--muted); }
 
+/* ── 색과 장식 (2026-12-22) ──
+   HGE만의 표시는 두 가지: 도트 게임처럼 계단으로 깎인 모서리, 그리고 게임사 신청 버튼에만 쓰는 노란색. */
+:root {
+  --yel:#ffd24a; --yel-d:#ffe08a; --navy:#13253a; --sky:#d9ecf8;
+  --px:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+  --px-s:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));
+}
+.vod-thumb, .c-av, .uv-img, .uv-mini .uv-img, .p-banner, .clip, .clip:hover { border-radius:0; clip-path:var(--px); }
+.btn-fill, .btn-out, .nav-cta, .jp-btn, .more-btn, .m-cta, .clips-ch { border:0; border-radius:0 !important; clip-path:var(--px-s); }
+.v-ftag, .p-status, .clip-badge, .creator-notice { border-radius:0 !important; clip-path:var(--px-s); }
+.v-ftag, .p-status, .clip-badge { padding:.3rem .75rem; }
+.clip:focus-visible, .btn-fill:focus-visible, .btn-out:focus-visible, .nav-cta:focus-visible, .jp-btn:focus-visible, .more-btn:focus-visible { clip-path:none; }
+
+/* 버튼 */
+.btn-out, .more-btn, .jp-btn { background:var(--sky); color:var(--ink); }
+.btn-out:hover, .more-btn:hover, .jpath:not(.main):hover .jp-btn { background:#bfdff2; color:var(--ink); }
+.hero-actions .btn-fill, .cta-band .btn-fill, .nav-cta, .jpath.main .jp-btn, .m-cta { background:var(--yel); color:var(--ink) !important; }
+.hero-actions .btn-fill:hover, .cta-band .btn-fill:hover, .nav-cta:hover, .jpath.main:hover .jp-btn { background:var(--yel-d); }
+.hero-actions .btn-out, .hero-actions .btn-out:hover { background:#fff; color:var(--ink); }
+.hero-actions .btn-out:hover { background:var(--sky); }
+
+/* 상영관처럼 어두운 영상 구역: 첫 화면 배너에서 그대로 이어져요 */
+#clips { background:var(--ink); padding-bottom:3.4rem; }
+#clips .sec-title, #projects .sec-title, #join .join-title { color:#fff; }
+#clips .sec-desc, #projects .sec-desc, #join .sec-desc { color:rgba(255,255,255,.75); }
+.hero-dots .hero-dot.on { background:var(--yel); }
+.clip-badge { background:var(--yel); color:var(--ink); }
+.clip:hover .clip-play { background:var(--yel); }
+
+/* 필터 탭 */
+.chip { transition:none; }
+.chip.on, .chip.on:hover { border-bottom:4px solid var(--acc); }
+.chip:hover { border-bottom:4px solid var(--bdr2); }
+.chip, .chip.on { border-bottom-width:4px; }
+
+/* 게임 그림 모음이 깔린 게임사 안내 띠 */
+.cta-band { background:var(--acc); }
+.cta-band .sec { padding-top:4.6rem; padding-bottom:4.6rem; justify-content:flex-start; }
+.cta-band .sec > div { max-width:560px; }
+.cta-band .sec { flex-direction:column; align-items:flex-start; gap:1.6rem; }
+.cta-band p.cta-d, .cta-steps { color:#fff; }
+.cta-steps { font-size:.95rem; }
+.cta-steps b { color:var(--yel); margin-right:.45rem; font-family:var(--head); font-weight:900; font-size:1.15em; }
+.cta-art { position:absolute; top:-70px; right:-70px; width:50%; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; transform:rotate(-7deg); }
+.cta-art img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; clip-path:var(--px); }
+.cta-art img:nth-child(3n+2) { transform:translateY(34px); }
+
+/* 웹진 미리보기 */
+.uv-section { background:#fff; }
+.uv-badge, .uv-mini .uv-badge { padding:.2rem .6rem; background:var(--ink) !important; color:#fff !important; font-size:.74rem; clip-path:var(--px-s); }
+.uv-big .uv-title { font-size:1.8rem; }
+.uv-big:hover img, .uv-mini:hover img { transform:scale(1.04); }
+.uv-img img { transition:transform .3s; }
+
+/* 크리에이터 */
+#creators { background:var(--sky); }
+#creators .btn-out, #creators .more-btn { background:var(--ink); color:#fff; }
+#creators .btn-out:hover, #creators .more-btn:hover { background:var(--acc); color:#fff; }
+#creators .more-btn span { color:var(--yel); }
+#creators .chip { color:#35505f; } #creators .chip.on { color:var(--ink); } #creators .chip:hover { border-color:#a9cfe4; } #creators .chip.on:hover { border-color:var(--acc); }
+.c-img { transition:transform .3s; }
+.c-card:hover .c-img { transform:scale(1.05); }
+.c-tag { color:#3d5868; }
+
+/* 프로젝트 */
+#projects { background:var(--ink); color:#fff; }
+#projects .p-card { background:var(--navy); clip-path:var(--px); }
+#projects .p-banner { clip-path:none; }
+#projects .p-body { padding:1.2rem 1.4rem 1.5rem; }
+#projects .p-title { color:#fff; font-family:var(--head); font-weight:800; }
+#projects .p-desc { color:rgba(255,255,255,.78); }
+#projects .p-meta { color:rgba(255,255,255,.7); } #projects .p-meta .hi { color:var(--yel); }
+.p-status.ps-live { background:var(--yel) !important; }
+
+/* 소개: 숫자판에 HGE 부엉이 로고 */
+.about-stats { position:relative; gap:0; padding:1.2rem 2rem; background:var(--acc); clip-path:var(--px); overflow:hidden; }
+.about-stats::after { content:''; position:absolute; right:-46px; bottom:-80px; width:300px; height:276px; background:url('/images/brand/hge-logo-white.png') center/contain no-repeat; opacity:.13; pointer-events:none; }
+.astat { border:0; padding:1.3rem 0; }
+.astat .n { color:#fff; font-size:clamp(2rem,3.4vw,3.1rem); } .astat .l { color:#e4f2fb; }
+.pill { color:var(--acc-d); }
+
+/* 문의 */
+#join { background:var(--ink); }
+.join-paths { border-top:0; gap:1.1rem; }
+.jpath, .jpath:hover, .jpath.main, .jpath:first-child, .jpath:last-child { background:var(--navy); color:#fff; padding:1.7rem 1.6rem 1.6rem; clip-path:var(--px); }
+.jpath + .jpath { border-left:0; }
+.jpath:hover, .jpath.main:hover { background:#1a3350; }
+.jpath strong { font-family:var(--head); font-weight:800; }
+.jp-k, .jpath.main .jp-k { color:#9fd4f5; }
+.jp-d, .jpath.main .jp-d { color:rgba(255,255,255,.8); }
+.jp-mail { color:rgba(255,255,255,.7); }
+footer { background:var(--ink); border-top:1px solid #26394e; color:rgba(255,255,255,.7); }
+footer a, .f-links a { color:rgba(255,255,255,.7); } footer a:hover, .f-links a:hover { color:#fff; }
+
 /* ── 태블릿 ── */
 .lang-btn { white-space:nowrap; }
 .hero-eyebrow { font-family:var(--sans); font-size:.82rem; font-weight:600; letter-spacing:.02em; color:#bfe7ff; border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.08); line-height:1.5; }
@@ -381,8 +475,6 @@ html[lang="en"] .nav-menu a { font-size:.82rem; letter-spacing:.02em; }
 }
 @media (max-width:960px) {
   .join-paths { grid-template-columns:1fr; }
-  .jpath, .jpath:hover, .jpath.main { padding:1.4rem 0 1.6rem; }
-  .jpath + .jpath { border-left:0; border-top:1px solid var(--bdr2); }
   .cta-band .sec { flex-direction:column; align-items:flex-start; }
 }
 @media (max-width:768px) {
@@ -399,7 +491,7 @@ html[lang="en"] .nav-menu a { font-size:.82rem; letter-spacing:.02em; }
   .hero-dots { bottom:2.6rem; }
   .hero-scr { display:none; }
   .nav-logo img { height:34px; }
-  #clips { padding:2.6rem 0 .6rem; }
+  #clips { padding:2.6rem 0 2.2rem; }
   .clips-head { margin-bottom:1.2rem; }
   .sec-desc { font-size:.92rem; margin-top:.5rem; }
   .chip-row { flex-wrap:nowrap; overflow-x:auto; margin:0 -1.2rem 1.2rem; padding:0 1.2rem 4px; scrollbar-width:none; }
@@ -424,12 +516,15 @@ html[lang="en"] .nav-menu a { font-size:.82rem; letter-spacing:.02em; }
   .jpath strong { font-size:1.2rem; }
   .jp-btn { padding:.7rem .9rem; }
   .cta-steps { font-size:.8rem; }
-  .cta-band .sec { padding-top:2.8rem; padding-bottom:2.8rem; }
+  .cta-band .sec { padding-top:252px; padding-bottom:2.8rem; }
+  .cta-art { width:auto; left:-30px; right:-30px; top:-66px; gap:8px; }
+  .cta-art img:nth-child(n+10) { display:none; }
+  .about-stats { padding:.6rem 1.3rem; }
   .cta-band .btn-fill { width:100%; max-width:none; }
   .m-cta {
     display:flex; position:fixed; z-index:300; left:12px; right:12px; bottom:max(12px, env(safe-area-inset-bottom));
     align-items:center; justify-content:center; gap:.4rem; padding:.95rem 1rem; border-radius:4px;
-    background:var(--ink); color:#fff; font-weight:700; font-size:.98rem; letter-spacing:-.01em;
+    font-weight:700; font-size:.98rem; letter-spacing:-.01em;
     transform:translateY(140%); transition:transform .3s ease;
   }
   .m-cta.show { transform:none; }

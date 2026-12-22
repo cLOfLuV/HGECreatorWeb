@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Indie RGB : Restart Game Burning — HGE Creator</title>
-<meta name="description" content="출시 후 시간이 지난 인디게임 3작을 선정해, 인디게임 스트리머들이 2주간 대규모 스트리밍을 진행합니다. 접수 마감 2026.10.25">
+<meta name="description" content="출시 후 시간이 지난 인디게임 3작을 선정해, 인디게임 스트리머들이 2주간 대규모 스트리밍을 진행합니다. 참가 접수는 마감되었습니다.">
 <meta property="og:title" content="Indie RGB : Restart Game Burning">
 <meta property="og:description" content="내 게임, 다시 불을 붙일 때 — 인디게임 3작 선정 · 2주간 대규모 스트리밍">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://cLOfLuV.github.io/HGECreatorWeb/images/project/indiergb-og.webp">
+<meta property="og:image" content="https://hgecreator.com/images/brand/og-ko.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +77,8 @@ ul { list-style:none; }
 .btn-fill:hover { background:#7274f8; transform:translateY(-2px); }
 .btn-out { padding:.85rem 2.1rem; background:transparent; color:var(--white); font-size:.82rem; border:1px solid var(--bdr2); border-radius:6px; letter-spacing:1px; transition:all .2s; font-family:'Space Mono',monospace; display:inline-block; }
 .btn-out:hover { border-color:var(--white); }
+
+.btn-closed, .btn-closed:hover { background:#3a3a52; color:#c9c9da; cursor:default; transform:none; }
 
 /* D-DAY */
 .dday { margin-top:2.6rem; display:inline-flex; align-items:stretch; border:1px solid var(--bdr2); border-radius:10px; overflow:hidden; background:rgba(19,19,42,.6); backdrop-filter:blur(6px); }
@@ -225,7 +227,7 @@ footer a:hover { color:var(--muted); }
     <li><a href="../#creators">크리에이터</a></li>
     <li><a href="../#projects">프로젝트</a></li>
     <li><a href="../#about">소개</a></li>
-    <li><a href="#apply" class="on">RGB 접수</a></li>
+    <li><a href="#apply" class="on">접수 마감</a></li>
   </ul>
   <div class="nav-sns">
     <a href="https://x.com/HGE_Creator" target="_blank" rel="noopener" title="X">𝕏</a>
@@ -248,16 +250,11 @@ footer a:hover { color:var(--muted); }
     </p>
 
     <div class="hero-actions">
-      <a class="btn-fill" href="https://docs.google.com/forms/d/e/1FAIpQLSdLMdJr7S0bptU1bk5djcQzSVLpevEYqzhBQB_9YnpfpIkqrQ/viewform" target="_blank" rel="noopener">참가 게임 신청하기</a>
+      <span class="btn-fill btn-closed">참가 접수 마감</span>
       <a class="btn-out" href="https://discord.gg/hgecreator" target="_blank" rel="noopener">HGE Creator Discord 참여하기</a>
     </div>
 
-    <div class="dday" id="dday">
-      <div class="dd-cell"><div class="dd-n" id="dd-day">--</div><div class="dd-l">DAYS</div></div>
-      <div class="dd-cell"><div class="dd-n" id="dd-hour">--</div><div class="dd-l">HOURS</div></div>
-      <div class="dd-cell"><div class="dd-n" id="dd-min">--</div><div class="dd-l">MINUTES</div></div>
-      <div class="dd-note">접수 마감 <b>2026. 10. 25 (일) 23:59</b></div>
-    </div>
+    <div class="dday" id="dday"><div class="dd-note" style="border-left:none;">참가 게임 접수가 <b>2026. 10. 25</b>에 마감되었습니다. 다음 시즌을 기다려 주세요.</div></div>
 
     <div class="stat-row">
       <div class="stat"><div class="n">3작품</div><div class="l">선정 규모</div></div>
@@ -513,9 +510,9 @@ footer a:hover { color:var(--muted); }
   <div class="apply-inner reveal">
     <div class="sec-label" style="justify-content:center;">APPLY NOW</div>
     <h2 class="apply-title">인디게임 개발자라면 다시 한 번,<br>내 게임에 불을 붙여보세요.</h2>
-    <p class="sec-desc">작성에는 약 10~15분이 소요됩니다. 접수 마감은 2026년 10월 25일(일) 23:59입니다.</p>
+    <p class="sec-desc">접수는 2026년 10월 25일(일) 23:59에 마감되었습니다.</p>
     <div class="hero-actions">
-      <a class="btn-fill" href="https://docs.google.com/forms/d/e/1FAIpQLSdLMdJr7S0bptU1bk5djcQzSVLpevEYqzhBQB_9YnpfpIkqrQ/viewform" target="_blank" rel="noopener">참가 게임 신청하기</a>
+      <span class="btn-fill btn-closed">참가 접수 마감</span>
       <a class="btn-out" href="../">HGE Creator 홈</a>
     </div>
     <p class="contact">문의 : <a href="mailto:kyle@hgecreator.com">kyle@hgecreator.com</a></p>
@@ -523,10 +520,6 @@ footer a:hover { color:var(--muted); }
   </div>
 </section>
 
-<!-- STICKY CTA (mobile) -->
-<div class="sticky-cta">
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdLMdJr7S0bptU1bk5djcQzSVLpevEYqzhBQB_9YnpfpIkqrQ/viewform" target="_blank" rel="noopener">참가 게임 신청하기</a>
-</div>
 
 <footer>
   <div>© 2026 HGE CREATOR. ALL RIGHTS RESERVED.</div>
@@ -538,29 +531,6 @@ footer a:hover { color:var(--muted); }
 </footer>
 
 <script>
-/* 접수 마감 카운트다운 — 2026-10-05 23:59:59 KST */
-(function () {
-  var deadline = new Date('2026-10-25T23:59:59+09:00').getTime();
-  var d = document.getElementById('dd-day'),
-      h = document.getElementById('dd-hour'),
-      m = document.getElementById('dd-min'),
-      note = document.querySelector('.dd-note');
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function tick() {
-    var gap = deadline - Date.now();
-    if (gap <= 0) {
-      var box = document.getElementById('dday');
-      if (box) box.innerHTML = '<div class="dd-note" style="border-left:none;">접수가 마감되었습니다. 다음 시즌을 기다려 주세요.</div>';
-      return;
-    }
-    d.textContent = Math.floor(gap / 86400000);
-    h.textContent = pad(Math.floor(gap / 3600000) % 24);
-    m.textContent = pad(Math.floor(gap / 60000) % 60);
-    if (note && gap < 7 * 86400000) note.style.color = 'var(--r)';
-  }
-  tick();
-  setInterval(tick, 30000);
-})();
 
 /* 스크롤 등장 */
 (function () {

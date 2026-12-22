@@ -253,6 +253,28 @@ a.u-badge:hover { color: var(--cat-ink); }
   .u-orbit, .u-mascot-mast, .u-mascot-cathead, .u-planet-img.u-planet-xl { animation: none; }
 }
 
+/* 색과 장식: 메인과 같은 계단 모서리, 카테고리 색 */
+:root {
+  --px: polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+  --px-s: polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));
+}
+.u-thumb, .u-cover-img, .u-hero-img, .u-figure img, .u-video, .u-planet-card, .u-hgebar, .u-game { border-radius: 0; clip-path: var(--px); }
+.u-btn, .u-badge, .u-q-mark { border-radius: 0; clip-path: var(--px-s); }
+.u-btn:focus-visible { clip-path: none; }
+.u-btn-line { border-color: transparent; background: var(--ink); color: #fff; }
+.u-btn-line:hover { background: #26445A; color: #fff; }
+.u-badge { padding: 5px 11px; background: var(--cat-ink); color: #fff; font-size: 12.5px; }
+a.u-badge:hover { color: #fff; background: var(--ink); }
+.u-card .u-thumb img { transition: transform .3s; }
+.u-card:hover .u-thumb img { transform: scale(1.04); }
+.u-planet-card { background: var(--cat-tint); }
+.u-band { background: #fff; }
+.u-band .u-planet-card:hover { filter: brightness(.97); }
+.u-q-mark { background: var(--cat-ink); color: #fff; justify-content: center; font-size: 19px; }
+.u-body blockquote { border: 0; background: var(--cat-tint); padding: 44px 32px; clip-path: var(--px); }
+.u-profile { padding: 22px 24px; border: 0; background: var(--paper); clip-path: var(--px); }
+.u-tabs button.on { border-bottom-width: 4px; border-color: var(--cat, var(--sky)); }
+
 /* 반응형 */
 @media (max-width: 960px) {
   .u-grid3, .u-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -294,18 +316,18 @@ a.u-badge:hover { color: var(--cat-ink); }
   .u-asub { font-size: 16px; margin-top: 14px; }
   .u-byline { font-size: 13px; }
   .u-hero.u-wrap { padding: 0; }
-  .u-hero-img { border-radius: 0; }
+  .u-hero-img { clip-path: none; }
   .u-hero figcaption { text-align: left; padding: 0 16px; }
   .u-article .u-col { padding-top: 28px; }
   .u-lead { font-size: 18px; line-height: 1.85; }
-  .u-profile { padding: 18px 0; gap: 14px; margin-top: 28px; }
+  .u-profile { padding: 16px; gap: 14px; margin-top: 28px; }
   .u-avatar { flex-basis: 56px; width: 56px; height: 56px; font-size: 20px; }
   .u-body { font-size: 16px; line-height: 1.85; }
   .u-body h2 { margin-top: 44px; font-size: 22px; }
-  .u-body blockquote { margin: 40px 0; padding: 28px 4px; }
+  .u-body blockquote { margin: 40px 0; padding: 30px 18px; }
   .u-body blockquote p { font-size: 22px; }
   .u-q { gap: 10px; margin-top: 30px !important; }
-  .u-q-mark { flex-basis: 28px; width: 28px; height: 28px; font-size: 22px; }
+  .u-q-mark { flex-basis: 28px; width: 28px; height: 28px; font-size: 17px; }
   .u-q-text { font-size: 16px; margin-top: 2px; }
   .u-a { padding-left: 38px; margin-top: 10px !important; }
   .u-game { flex-direction: column; gap: 0; }

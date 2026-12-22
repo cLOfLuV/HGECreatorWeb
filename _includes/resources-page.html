@@ -20,6 +20,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HGE Creator">
 <meta property="og:title" content="{% if en %}Resources — HGE Creator{% else %}자료실 — HGE Creator{% endif %}">
+<meta property="og:image" content="https://hgecreator.com/images/brand/og-{% if en %}en{% else %}ko{% endif %}.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,23 +39,29 @@ img { display:block; max-width:100%; }
 .nav-menu a:hover, .nav-menu a.on, .lang-btn:hover { color:var(--ink); }
 .lang-btn { margin-left:1.9rem; }
 main { flex:1; }
-.sec { padding:4rem 3.5rem 5rem; max-width:1100px; margin:0 auto; }
+:root { --px:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px)); }
+.rhead { position:relative; overflow:hidden; background:var(--acc); color:#fff; }
+.rhead::after { content:''; position:absolute; right:4%; bottom:-70px; width:300px; height:276px; background:url('/images/brand/hge-logo-white.png') center/contain no-repeat; opacity:.14; }
+.rhead .sec { padding-top:3.4rem; padding-bottom:3.4rem; }
+.rhead .sec-desc { color:#fff; position:relative; z-index:1; }
+.sec { padding:2.6rem 3.5rem 5rem; max-width:1100px; margin:0 auto; }
 .sec-title { font-family:var(--head); font-weight:800; font-size:clamp(2rem,4vw,2.9rem); letter-spacing:-.02em; line-height:1.3; }
 .sec-desc { color:var(--muted); font-size:1rem; margin-top:.6rem; line-height:1.75; max-width:640px; }
-.chips { display:flex; flex-wrap:wrap; gap:.4rem 1.5rem; margin:2.2rem 0 1rem; }
+.chips { display:flex; flex-wrap:wrap; gap:.4rem 1.5rem; margin:0 0 1.4rem; }
 .chip { padding:.35rem 0; border:0; border-bottom:2px solid transparent; background:none; color:var(--muted); font:500 .95rem inherit; font-family:inherit; cursor:pointer; }
 .chip.on { color:var(--ink); font-weight:700; border-color:var(--ink); }
-.res-list { border-top:2px solid var(--ink); }
-.res { display:grid; grid-template-columns:108px 1fr auto; gap:1.6rem; align-items:center; padding:1.6rem 0; border-bottom:1px solid var(--line); }
-.res-thumb { position:relative; width:108px; aspect-ratio:3/4; border-radius:4px; overflow:hidden; background:var(--ink); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:1.1rem; outline:1px solid var(--line); }
+.res-list { display:grid; gap:1rem; }
+.res { display:grid; grid-template-columns:108px 1fr auto; gap:1.6rem; align-items:center; padding:1.4rem 1.6rem; background:#eaf4fb; clip-path:var(--px); }
+.res-thumb { position:relative; width:108px; aspect-ratio:3/4; border-radius:4px; overflow:hidden; background:var(--ink); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:1.1rem; }
 .res-thumb img, .res-thumb canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; }
 .res-thumb canvas { object-fit:fill; }
 .res-meta { display:flex; flex-wrap:wrap; gap:0 1rem; font-size:.88rem; color:var(--muted); }
 .res-cat { color:var(--ink); font-weight:600; }
 .res-title { font-weight:700; font-size:1.2rem; margin:.25rem 0; letter-spacing:-.01em; }
 .res-desc { color:var(--muted); font-size:.95rem; line-height:1.7; }
-.res-btn { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.3rem; border-radius:4px; background:var(--acc); color:#fff; font-weight:600; font-size:.95rem; white-space:nowrap; }
-.res-btn:hover { background:#0b5a88; }
+.res-btn { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.3rem; background:var(--ink); color:#fff; font-weight:600; font-size:.95rem; white-space:nowrap; clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px)); }
+.res-btn:hover { background:var(--acc); }
+.res-btn:focus-visible { clip-path:none; }
 .res-btn svg { width:15px; height:15px; }
 .empty { padding:3rem 0; color:var(--muted); border-top:2px solid var(--ink); }
 .note { margin-top:2rem; font-size:.88rem; color:var(--muted); line-height:1.7; }
@@ -63,8 +71,10 @@ footer nav { display:flex; gap:.4rem 1.5rem; flex-wrap:wrap; }
   #nav { padding:0 1.2rem; } .nav-logo img { height:34px; }
   .nav-menu li.hide-m { display:none; }
   .lang-btn { margin-left:1rem; }
-  .sec { padding:2.6rem 1.2rem 4rem; }
-  .res { grid-template-columns:78px 1fr; gap:1rem; align-items:start; }
+  .sec { padding:1.6rem 1.2rem 4rem; }
+  .rhead .sec { padding-top:2.4rem; padding-bottom:2.4rem; }
+  .rhead::after { width:190px; height:174px; bottom:-50px; }
+  .res { grid-template-columns:78px 1fr; gap:1rem; align-items:start; padding:1.1rem; }
   .res-thumb { width:78px; }
   .res-btn { grid-column:1 / -1; justify-content:center; }
   footer { padding:1.4rem 1.2rem; flex-direction:column; text-align:center; } footer nav { justify-content:center; }
@@ -83,9 +93,11 @@ footer nav { display:flex; gap:.4rem 1.5rem; flex-wrap:wrap; }
 </header>
 
 <main>
-<section class="sec">
+<section class="rhead"><div class="sec">
   <h1 class="sec-title">{% if en %}Resources{% else %}자료실{% endif %}</h1>
   <p class="sec-desc">{% if en %}Guides and documents made by HGE Creator for creators and game studios. Free to download and share with credit to HGE Creator.{% else %}HGE Creator가 크리에이터와 게임사를 위해 만든 가이드와 문서를 모았어요. 출처(HGE Creator)만 밝혀 주시면 자유롭게 내려받고 공유하셔도 돼요.{% endif %}</p>
+</div></section>
+<section class="sec">
 
   {%- assign cats = items | map: "category" | uniq -%}
   {%- if cats.size > 1 %}
@@ -95,7 +107,7 @@ footer nav { display:flex; gap:.4rem 1.5rem; flex-wrap:wrap; }
     <button class="chip" data-rf="{{ c }}">{% if en %}{{ site.data.resources.categories[c] | default: c }}{% else %}{{ c }}{% endif %}</button>
     {%- endif %}{% endfor %}
   </div>
-  {%- else %}<div style="height:2.2rem"></div>{% endif %}
+  {%- else %}{% endif %}
 
   {%- if items.size > 0 %}
   <div class="res-list">
