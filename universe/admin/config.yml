@@ -216,3 +216,72 @@ collections:
       - { name: date, label: 등록일, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
       - { name: order, label: 순서 (선택), widget: number, value_type: int, min: 1, required: false, hint: "작은 숫자가 앞에 나와요. 비워 두면 최근 등록한 영상이 앞에 와요." }
       - { name: published, label: 공개, widget: boolean, default: true, hint: "끄면 슬라이드에서 빠져요." }
+
+  # ───────── 메인 콜라보 게임 ─────────
+  - name: games
+    label: 콜라보 게임
+    label_singular: 콜라보 게임
+    description: "hgecreator.com 메인의 '콜라보 게임' 카드입니다. 새로 등록한 게임이 앞에 나오고, 첫 화면 배너에도 무작위로 나와요. 저장하면 1~2분 뒤 한국어·영어 페이지에 함께 반영됩니다."
+    folder: _games
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}} · {{genre}} · {{year}}"
+    sortable_fields: [slug, title]
+    media_folder: /images/vod
+    public_folder: /images/vod
+    view_filters:
+      - label: 크게 보이는 게임
+        field: big
+        pattern: true
+      - label: 숨긴 게임
+        field: published
+        pattern: false
+    fields:
+      - { name: title, label: 게임 이름, widget: string }
+      - name: image
+        label: 게임 이미지 (가로 16:9)
+        widget: image
+        hint: "가로 1280px 이상을 권장해요. 큰 그림도 올릴 때 자동으로 줄여서 저장돼요."
+        media_libraries:
+          default:
+            config:
+              transformations:
+                raster_image: { format: webp, quality: 80, width: 1280, height: 1280 }
+      - { name: genre, label: 장르, widget: string, hint: "카드에 그대로 나와요. 예) 공포 / 협동" }
+      - name: categories_filter
+        label: 필터 분류
+        widget: select
+        multiple: true
+        min: 1
+        hint: "메인의 장르 탭에서 어디에 나올지 골라요. 여러 개 고를 수 있어요."
+        options:
+          - { label: 공포, value: horror }
+          - { label: RPG / 액션, value: rpg }
+          - { label: 스토리, value: story }
+          - { label: 퍼즐, value: puzzle }
+          - { label: 비주얼 노벨, value: novel }
+          - { label: 캐주얼, value: casual }
+      - { name: year, label: 게임 개발 연도, widget: number, value_type: int, min: 1990, max: 2100, hint: "콜라보한 해가 아니라 게임이 개발된 해예요." }
+      - { name: creators, label: 참여 크리에이터 수 (선택), widget: number, value_type: int, min: 1, required: false, hint: "넣으면 '크리에이터 83명 참여'처럼 나와요." }
+      - { name: video, label: 콜라보 방송 영상 주소 (선택), widget: string, required: false, hint: "유튜브나 치지직 주소. 넣으면 그림을 눌렀을 때 이 영상이 열려요." }
+      - { name: steam, label: Steam 주소 (선택), widget: string, required: false, hint: "영상 주소가 없으면 그림을 눌렀을 때 Steam이 열려요." }
+      - { name: interview, label: 웹진 인터뷰 주소 (선택), widget: string, required: false, hint: "예) /universe/aksun/" }
+      - { name: label, label: 강조 문구 (선택), widget: string, required: false, hint: "그림 오른쪽 위에 나와요. 예) 출시 동시, HGE 독점 선공개" }
+      - { name: big, label: 크게 보이기, widget: boolean, default: false, required: false, hint: "켜면 맨 앞에 두 배 크기로 나와요. 짝수로 켜 두면 줄이 딱 맞아요." }
+      - { name: title_en, label: 영어 페이지용 이름 (선택), widget: string, required: false, hint: "비워 두면 한국어 이름이 나와요." }
+      - { name: genre_en, label: 영어 페이지용 장르 (선택), widget: string, required: false, hint: "예) Horror / Co-op" }
+      - { name: label_en, label: 영어 페이지용 강조 문구 (선택), widget: string, required: false }
+      - { name: published, label: 공개, widget: boolean, default: true, hint: "끄면 메인에서 숨겨요." }
+
+  # ───────── 사이트 설정 ─────────
+  - name: settings
+    label: 사이트 설정
+    files:
+      - name: site
+        label: 크리에이터 수
+        file: _data/site.yml
+        fields:
+          - { name: creators, label: 콜라보 활동 중인 크리에이터 수, widget: number, value_type: int, min: 1, hint: "메인 크리에이터 목록 아래에 '현재 크리에이터 1,932명이 콜라보 활동 중이에요'로 나와요. 쉼표 없이 숫자만 넣으세요." }

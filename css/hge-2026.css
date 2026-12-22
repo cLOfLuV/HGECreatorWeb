@@ -104,9 +104,6 @@ html[lang="ko"] body { word-break:keep-all; overflow-wrap:break-word; }
 .vod-card:hover { transform:translateY(-4px); border-color:var(--bdr2); box-shadow:var(--sh-h); }
 .v-ov { display:none; }
 .v-pbtn { background:rgba(13,27,42,.72); }
-/* 링크가 없는 콜라보 게임 카드: 재생 표시를 없애고 눌러도 반응하지 않게 */
-.vod-card[href="#"] { cursor:default; }
-.vod-card[href="#"] .v-play { display:none; }
 .v-tag {
   font-family:var(--sans); font-size:.72rem; font-weight:600; letter-spacing:0;
   background:rgba(13,27,42,.62); color:#fff; border:0; backdrop-filter:blur(6px);
@@ -389,6 +386,18 @@ footer { font-size:.86rem; color:var(--muted); }
 .chip.on, .chip.on:hover { border-bottom:4px solid var(--acc); }
 .chip:hover { border-bottom:4px solid var(--bdr2); }
 .chip, .chip.on { border-bottom-width:4px; }
+
+/* 콜라보 게임 카드 (관리자 화면 '콜라보 게임'에서 등록) */
+.vod-card, .vod-card:hover { cursor:default; }
+a.vod-thumb { cursor:pointer; }
+a.vod-thumb:focus-visible { clip-path:none; }
+.vod-card .v-play { opacity:0; } .vod-card a.vod-thumb:hover .v-play, .vod-card a.vod-thumb:focus-visible .v-play { opacity:1; }
+.v-pbtn, .vod-card .v-pbtn { background:var(--yel); backdrop-filter:none; } .v-pbtn svg { fill:var(--ink); }
+.v-links { display:flex; flex-wrap:wrap; gap:.2rem .9rem; margin-top:.35rem; }
+.v-links a { font-size:.86rem; font-weight:600; color:var(--acc); text-decoration:underline; text-underline-offset:3px; }
+.v-links a:hover { color:var(--ink); }
+.creator-count { margin-bottom:1rem; font-size:1.05rem; color:var(--ink); }
+.creator-count b { font-family:var(--head); font-weight:800; font-size:1.5em; color:var(--acc-d); }
 
 /* 게임 그림 모음이 깔린 게임사 안내 띠 */
 .cta-band { background:var(--acc); }

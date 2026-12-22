@@ -1,6 +1,6 @@
 # HGE Creator 사이트 설정 (Jekyll — GitHub Pages가 자동으로 읽습니다)
-# 기존 페이지(index.html, en/, indie-rgb/)는 Jekyll이 손대지 않고 그대로 올립니다.
-# HGE Universe 웹진만 이 설정을 씁니다.
+# indie-rgb/는 Jekyll이 손대지 않고 그대로 올립니다.
+# 메인(index.html, en/index.html)은 콜라보 게임 목록과 크리에이터 수를 관리자 화면에서 등록한 값으로 채웁니다.
 
 title: HGE Creator
 url: "https://hgecreator.com"
@@ -16,6 +16,8 @@ collections:
     output: true
     permalink: /universe/:name/
   videos:             # 메인 '크리에이터 영상' 슬라이드 (관리자 화면 '영상'에서 등록) — /videos.json 으로만 나가요
+    output: false
+  games:              # 메인 '콜라보 게임' 카드 (관리자 화면 '콜라보 게임'에서 등록)
     output: false
   resources:          # 자료실 (관리자 화면 '자료실'에서 등록) — 목록 데이터만 쓰고 개별 페이지는 만들지 않아요
     output: false

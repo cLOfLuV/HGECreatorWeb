@@ -1,0 +1,40 @@
+{%- comment -%} 메인 '콜라보 게임' 카드 목록. 관리자 화면 '콜라보 게임'에서 등록해요. lang 값은 ko 또는 en. 최근 등록한 게임이 앞, '크게 보이기'를 켠 게임이 맨 앞에 와요 {%- endcomment -%}
+{%- assign en = false -%}{%- if include.lang == "en" -%}{%- assign en = true -%}{%- endif -%}
+{%- assign all = site.games | sort: "path" | reverse -%}
+{%- assign passes = "big,rest" | split: "," -%}
+{%- for pass in passes -%}
+{%- for g in all -%}
+{%- if g.published == false -%}{%- continue -%}{%- endif -%}
+{%- if pass == "big" -%}{%- unless g.big == true -%}{%- continue -%}{%- endunless -%}{%- elsif g.big == true -%}{%- continue -%}{%- endif -%}
+{%- assign t = g.title -%}{%- assign ge = g.genre -%}{%- assign lb = g.label -%}
+{%- if en -%}
+{%- if g.title_en and g.title_en != "" -%}{%- assign t = g.title_en -%}{%- endif -%}
+{%- if g.genre_en and g.genre_en != "" -%}{%- assign ge = g.genre_en -%}{%- endif -%}
+{%- if g.label_en and g.label_en != "" -%}{%- assign lb = g.label_en -%}{%- endif -%}
+{%- endif -%}
+{%- assign small = g.image | replace: "/images/vod/", "/images/vod/s/" -%}
+{%- assign has = site.static_files | where: "path", small -%}
+{%- if has.size > 0 -%}{%- assign im = small -%}{%- else -%}{%- assign im = g.image -%}{%- endif -%}
+{%- assign to = "" -%}
+{%- if g.interview and g.interview != "" -%}{%- assign to = g.interview -%}{%- endif -%}
+{%- if g.steam and g.steam != "" -%}{%- assign to = g.steam -%}{%- endif -%}
+{%- if g.video and g.video != "" -%}{%- assign to = g.video -%}{%- endif %}
+      <article class="vod-card{% if g.big == true %} vod-feat{% endif %}" data-cat="{{ g.categories_filter | join: ' ' }}">
+        {% if to != "" %}<a class="vod-thumb" href="{{ to | escape }}" target="_blank" rel="noopener" aria-label="{{ t | escape }}"{% else %}<div class="vod-thumb"{% endif %} style="--im:url('{{ im | replace: " ", "%20" | escape }}')">
+          {%- if lb and lb != "" %}<span class="v-ftag">{{ lb | escape }}</span>{% endif -%}
+          {%- if g.video and g.video != "" %}<span class="v-play" aria-hidden="true"><span class="v-pbtn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span></span>{% endif -%}
+        {% if to != "" %}</a>{% else %}</div>{% endif %}
+        <div class="v-info">
+          <h3 class="v-title">{{ t | escape }}</h3>
+          <p class="v-meta"><span>{{ ge | escape }}{% if g.creators %}, {% if en %}{{ g.creators }} creators{% else %}크리에이터 {{ g.creators }}명 참여{% endif %}{% endif %}</span><span>{{ g.year }}</span></p>
+          {%- if to != "" %}
+          <p class="v-links">
+            {%- if g.video and g.video != "" %}<a href="{{ g.video | escape }}" target="_blank" rel="noopener">{% if en %}Watch{% else %}방송 영상{% endif %}</a>{% endif -%}
+            {%- if g.steam and g.steam != "" %}<a href="{{ g.steam | escape }}" target="_blank" rel="noopener">Steam</a>{% endif -%}
+            {%- if g.interview and g.interview != "" %}<a href="{{ g.interview | escape }}">{% if en %}Interview{% else %}인터뷰{% endif %}</a>{% endif -%}
+          </p>
+          {%- endif %}
+        </div>
+      </article>
+{%- endfor -%}
+{%- endfor %}

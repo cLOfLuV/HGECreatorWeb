@@ -1,0 +1,4 @@
+{%- comment -%} 크리에이터 수를 1,932처럼 쉼표를 넣어 보여줘요. 숫자는 관리자 화면 '사이트 설정'에서 바꿔요 {%- endcomment -%}
+{%- assign n = site.data.site.creators | plus: 0 -%}
+{%- assign k = n | divided_by: 1000 -%}
+{%- if k > 0 -%}{%- assign r = n | modulo: 1000 | prepend: "000" | slice: -3, 3 -%}{{ k }},{{ r }}{%- else -%}{{ n }}{%- endif -%}
