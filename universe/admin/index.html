@@ -6,9 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <title>HGE Creator 관리자</title>
   <link rel="icon" href="/favicon.ico">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
-  <!-- Sveltia CMS: 설정은 같은 폴더의 config.yml -->
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <!-- Sveltia CMS: 설정은 같은 폴더의 config.yml
+       보안을 위해 확인한 버전으로 고정했어요. 버전을 바꿀 때는 주소의 숫자와 integrity 값을 함께 바꿔야 열려요. -->
+  <script src="https://unpkg.com/@sveltia/cms@5.17.0/dist/sveltia-cms.js" integrity="sha384-yeHt8q2+qE9uRo+cmZHyjbMdPrH/gBd/vfqbrAjCcXYwElrHxVKdm2U0dTrUQzQB" crossorigin="anonymous"></script>
 </body>
 </html>

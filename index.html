@@ -544,7 +544,7 @@ footer a:hover { color:var(--muted); }
   </ul>
   <a class="nav-cta" href="https://forms.gle/XkWVdjBBJGy3YjHK7" target="_blank" rel="noopener noreferrer">게임사 콜라보 신청</a>
   <div class="nav-sns">
-    <a href="https://x.com/HGE_Creator" target="_blank" title="X">𝕏</a>
+    <a href="https://x.com/HGE_Creator" target="_blank" rel="noopener" title="X">𝕏</a>
     <a href="./en/" class="lang-btn">EN</a>
   </div>
 </nav>
@@ -693,7 +693,7 @@ footer a:hover { color:var(--muted); }
 
     <div style="text-align:center;margin-top:2.5rem;">
       <p class="creator-count">현재 크리에이터 <b>{% include creator-count.html %}명</b>이 콜라보 활동 중이에요</p>
-      <a href="https://discord.gg/WzXTnaEBeY" class="btn-out" target="_blank">크리에이터 참여 신청</a>
+      <a href="https://discord.gg/WzXTnaEBeY" class="btn-out" target="_blank" rel="noopener">크리에이터 참여 신청</a>
     </div>
   </div>
 </section>
@@ -977,6 +977,15 @@ async function loadCreators() {
   }
 }
 
+/* 신청 시트의 글자는 코드로 해석되지 않게 바꾸고, 주소는 http(s)만 허용해요 (보안) */
+function escCell(v){ return String(v==null?'':v).replace(/[&<>"'`]/g,function(c){return '&#'+c.charCodeAt(0)+';';}); }
+function safeUrl(v){
+  v=String(v==null?'':v).trim();
+  if(!v||v==='#') return '';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v)&&/^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#]|$)/.test(v)) v='https://'+v;
+  try{ const u=new URL(v); return (u.protocol==='https:'||u.protocol==='http:')?u.href:''; }catch(e){ return ''; }
+}
+
 function renderCreators(creators) {
   const grid = document.getElementById('creator-grid');
   const loading = document.getElementById('creator-loading');
@@ -985,14 +994,16 @@ function renderCreators(creators) {
 
   grid.innerHTML = creators.map(c => {
     const badgeCls = TYPE_BADGE[c.type] || 'tb-s';
-    const imgUrl = c.photo ? driveToImg(c.photo) : '';
+    const imgUrl = escCell(safeUrl(c.photo ? driveToImg(c.photo) : ''));
+    const link = safeUrl(c.link), name = escCell(c.name), type = escCell(c.type);
+    const tag = link ? 'a' : 'div';
     const avatarHtml = imgUrl
-      ? `<img class="c-img" src="${imgUrl}" alt="${c.name}" loading="lazy"
+      ? `<img class="c-img" src="${imgUrl}" alt="${name}" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
       : '';
 
     return `
-      <a class="c-card" data-t="${c.type}" href="${c.link}" target="_blank" rel="noopener">
+      <${tag} class="c-card" data-t="${type}"${link ? ` href="${escCell(link)}" target="_blank" rel="noopener noreferrer"` : ''}>
         <div class="c-av">
           ${avatarHtml}
           <div class="c-img-fallback" style="${imgUrl ? 'display:none' : ''}">🎮</div>
@@ -1000,11 +1011,11 @@ function renderCreators(creators) {
           <div class="c-plat">${getPlatformBadges(c.platform)}</div>
         </div>
         <div class="c-info">
-          <div class="c-name">${c.name}</div>
-          <div class="c-tag">${c.genre}</div>
-          <span class="c-tbadge ${badgeCls}">${c.type}</span>
+          <div class="c-name">${name}</div>
+          <div class="c-tag">${escCell(c.genre)}</div>
+          <span class="c-tbadge ${badgeCls}">${type}</span>
         </div>
-      </a>`;
+      </${tag}>`;
   }).join('');
 
   // 필터
@@ -1020,18 +1031,16 @@ function renderCreators(creators) {
   });
 }
 
-/* IP 기반 언어 자동 감지 */
-(async()=>{
+/* 브라우저 언어에 한국어가 없으면 영어 페이지로 (접속 정보는 외부로 보내지 않아요) */
+(function(){
   if(/bot|crawl|spider|slurp|yeti|daum|bingpreview|lighthouse/i.test(navigator.userAgent)) return; // 검색 로봇은 한국어 페이지 그대로
-  if(sessionStorage.getItem('lang-checked')) return;
-  sessionStorage.setItem('lang-checked','1');
   try{
-    const r=await fetch('https://ipapi.co/json/');
-    const d=await r.json();
-    if(d.country_code && d.country_code !== 'KR'){
-      window.location.href='./en/';
-    }
-  }catch(e){}
+    if(sessionStorage.getItem('lang-checked')) return;
+    sessionStorage.setItem('lang-checked','1');
+  }catch(e){ return; }
+  if(document.referrer.indexOf(location.origin+'/')===0) return; // 사이트 안에서 KR 버튼으로 온 경우
+  var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ko'];
+  if(!ls.some(function(l){return /^ko\b/i.test(l);})) location.replace('./en/');
 })();
 
 loadCreators();

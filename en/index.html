@@ -528,7 +528,7 @@ footer a:hover { color:var(--muted); }
   </ul>
   <a class="nav-cta" href="https://forms.gle/uGcPv99LLon9iJcE6" target="_blank" rel="noopener noreferrer">Request a Collab</a>
   <div class="nav-sns">
-    <a href="https://x.com/HGE_Creator" target="_blank" title="X">𝕏</a>
+    <a href="https://x.com/HGE_Creator" target="_blank" rel="noopener" title="X">𝕏</a>
     <a href="../" class="lang-btn">KR</a>
   </div>
 </nav>
@@ -678,7 +678,7 @@ footer a:hover { color:var(--muted); }
 
     <div style="text-align:center;margin-top:2.5rem;">
       <p class="creator-count"><b>{% include creator-count.html %}</b> creators are currently active in collabs</p>
-      <a href="https://discord.gg/WzXTnaEBeY" class="btn-out" target="_blank">Creator Membership Inquiry</a>
+      <a href="https://discord.gg/WzXTnaEBeY" class="btn-out" target="_blank" rel="noopener">Creator Membership Inquiry</a>
     </div>
   </div>
 </section>
@@ -960,6 +960,15 @@ async function loadCreators() {
   }
 }
 
+/* 신청 시트의 글자는 코드로 해석되지 않게 바꾸고, 주소는 http(s)만 허용해요 (보안) */
+function escCell(v){ return String(v==null?'':v).replace(/[&<>"'`]/g,function(c){return '&#'+c.charCodeAt(0)+';';}); }
+function safeUrl(v){
+  v=String(v==null?'':v).trim();
+  if(!v||v==='#') return '';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v)&&/^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#]|$)/.test(v)) v='https://'+v;
+  try{ const u=new URL(v); return (u.protocol==='https:'||u.protocol==='http:')?u.href:''; }catch(e){ return ''; }
+}
+
 function renderCreators(creators) {
   const grid = document.getElementById('creator-grid');
   const loading = document.getElementById('creator-loading');
@@ -968,14 +977,16 @@ function renderCreators(creators) {
 
   grid.innerHTML = creators.map(c => {
     const badgeCls = TYPE_BADGE[c.type] || 'tb-s';
-    const imgUrl = c.photo ? driveToImg(c.photo) : '';
+    const imgUrl = escCell(safeUrl(c.photo ? driveToImg(c.photo) : ''));
+    const link = safeUrl(c.link), name = escCell(c.name), type = escCell(c.type);
+    const tag = link ? 'a' : 'div';
     const avatarHtml = imgUrl
-      ? `<img class="c-img" src="${imgUrl}" alt="${c.name}" loading="lazy"
+      ? `<img class="c-img" src="${imgUrl}" alt="${name}" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
       : '';
 
     return `
-      <a class="c-card" data-t="${c.type}" href="${c.link}" target="_blank" rel="noopener">
+      <${tag} class="c-card" data-t="${type}"${link ? ` href="${escCell(link)}" target="_blank" rel="noopener noreferrer"` : ''}>
         <div class="c-av">
           ${avatarHtml}
           <div class="c-img-fallback" style="${imgUrl ? 'display:none' : ''}">🎮</div>
@@ -983,11 +994,11 @@ function renderCreators(creators) {
           <div class="c-plat">${getPlatformBadges(c.platform)}</div>
         </div>
         <div class="c-info">
-          <div class="c-name">${c.name}</div>
-          <div class="c-tag">${c.genre}</div>
-          <span class="c-tbadge ${badgeCls}">${TYPE_LABEL[c.type]||c.type}</span>
+          <div class="c-name">${name}</div>
+          <div class="c-tag">${escCell(c.genre)}</div>
+          <span class="c-tbadge ${badgeCls}">${TYPE_LABEL[c.type]||type}</span>
         </div>
-      </a>`;
+      </${tag}>`;
   }).join('');
 
   // 필터

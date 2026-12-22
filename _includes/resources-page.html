@@ -159,11 +159,10 @@ document.querySelectorAll('[data-rf]').forEach(function(b){
 (function(){
   var boxes=[].slice.call(document.querySelectorAll('.res-thumb[data-pdf]'));
   if(!boxes.length) return;
-  var V='3.11.174', base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+V+'/';
+  var base='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/';
   var loading=null;
   function lib(){
-    if(loading) return loading;
-    loading=new Promise(function(ok,no){var sc=document.createElement('script');sc.src=base+'pdf.min.js';sc.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';ok(window.pdfjsLib);};sc.onerror=no;document.head.appendChild(sc);});
+    if(!loading) loading=import(base+'pdf.min.mjs').then(function(m){m.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';return m;});
     return loading;
   }
   function draw(box){
